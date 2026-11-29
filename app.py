@@ -344,16 +344,7 @@ def main() -> None:
     api_key = get_secret("GEMINI_API_KEY")
     model = get_secret("GEMINI_MODEL", DEFAULT_MODEL)
 
-    with st.sidebar:
-        st.header("Settings")
-        if not api_key:
-            api_key = st.text_input(
-                "Gemini API key",
-                type="password",
-                help="Get a free key at https://aistudio.google.com/apikey",
-            )
-        else:
-            st.success("API key loaded.")
+   gemini_api_key = st.secrets["GEMINI_API_KEY"]
         model = st.text_input("Model", value=model)
         st.caption("Your resume is sent to Google's Gemini API for analysis.")
 
